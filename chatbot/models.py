@@ -1,5 +1,5 @@
 """
-Data Models for Culture Chatbot
+Data Models for Simple Chatbot
 Simple Pydantic models for clean API validation
 """
 from pydantic import BaseModel, Field
@@ -12,23 +12,23 @@ class ChatRequest(BaseModel):
         ..., 
         min_length=1,
         max_length=1000,
-        description="Your question or message about culture",
-        example="Tell me about Japanese tea ceremony traditions"
+        description="Your question or message - ask about anything!",
+        example="What's the weather like today?"
     )
     context: Optional[str] = Field(
         None,
         description="Optional context for the conversation",
-        example="I'm learning about Asian cultures"
+        example="We were talking about programming"
     )
 
 class ChatResponse(BaseModel):
     """Response model from the chatbot"""
     response: str = Field(
         ...,
-        description="The bot's response about cultural topics"
+        description="The bot's AI-powered response"
     )
     bot_name: str = Field(
-        default="CultureBot",
+        default="SimpleBot",
         description="Name of the bot responding"
     )
     timestamp: Optional[datetime] = Field(
